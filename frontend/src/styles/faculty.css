@@ -1,0 +1,282 @@
+/* =========================================
+   FACULTY DIRECTORY
+   ========================================= */
+
+.tt-faculty-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: -7px 0 18px;
+  padding: 13px 17px;
+  border: 1px solid #E5E9E2;
+  border-radius: 14px;
+  background: linear-gradient(110deg,#FFFFFF 0%,#FAFBF7 100%);
+}
+
+.tt-faculty-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 155px;
+}
+
+.tt-faculty-summary-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #E1EAE4;
+  border-radius: 10px;
+  background: #F0F5F1;
+  color: #4B8378;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tt-faculty-summary-icon-active {
+  color: #347B66;
+  background: #EDF6F0;
+}
+
+.tt-faculty-summary-label {
+  color: #7F8C88;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+
+.tt-faculty-summary-value {
+  margin-top: 1px;
+  color: #20384D;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-faculty-summary-divider {
+  width: 1px;
+  height: 30px;
+  background: #E8ECE6;
+}
+
+.tt-faculty-summary-note {
+  margin-left: auto;
+  color: #87938F;
+  font-size: 12px;
+}
+
+.tt-faculty-summary-note span {
+  padding: 0 4px;
+  color: #B8C1BA;
+}
+
+.tt-faculty-card {
+  padding: 0 !important;
+  border-radius: 18px !important;
+}
+
+.tt-faculty-card > div {
+  padding: 0 !important;
+}
+
+.tt-faculty-card .tt-faculty-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 17px !important;
+  border-bottom: 1px solid #EEF0EB;
+}
+
+.tt-faculty-eyebrow {
+  color: #4C8B7D;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.tt-faculty-card-heading h2 {
+  margin-top: 4px;
+  color: #20384D;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.tt-faculty-card-heading p:last-child {
+  margin-top: 3px;
+  color: #87938F;
+  font-size: 14px;
+}
+
+.tt-faculty-count {
+  flex: 0 0 auto;
+  border: 1px solid #E3EAE4;
+  border-radius: 999px;
+  padding: 7px 11px;
+  color: #5E7770;
+  background: #F7FAF7;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tt-faculty-card .tt-data-table {
+  padding: 19px 22px 22px;
+}
+
+.tt-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 2px;
+}
+
+.tt-table-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 420px);
+}
+
+.tt-table-search > svg {
+  position: absolute;
+  left: 13px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #8A9992;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.tt-table-search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 38px 0 40px !important;
+  border-color: #E2E8E2 !important;
+  border-radius: 11px !important;
+  background: #FCFDFB !important;
+  box-shadow: 0 1px 2px rgba(23,43,69,.025) !important;
+  font-size: 14px !important;
+}
+
+.tt-table-search input:focus {
+  border-color: #8BB9AA !important;
+  box-shadow: 0 0 0 3px rgba(75,146,132,.10) !important;
+}
+
+.tt-table-search input::placeholder {
+  font-size: 13px;
+}
+
+.tt-search-clear {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  color: #71827B;
+  font-size: 18px;
+}
+
+.tt-search-clear:hover {
+  background: #EDF3EF;
+}
+
+.tt-table-result-count {
+  color: #7E8C85;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tt-table-result-count strong {
+  color: #435D55;
+  font-weight: 700;
+}
+
+.tt-table-scroll {
+  overflow-x: auto;
+  border: 1px solid #E7EBE5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tt-data-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tt-data-table thead th {
+  padding: 14px 15px;
+  background: #F5F8F5;
+  color: #61746F;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .075em;
+  text-align: left;
+  white-space: nowrap;
+  text-transform: uppercase;
+  border-bottom: 1px solid #E9EEE8;
+}
+
+.tt-data-table tbody td {
+  padding: 17px 15px;
+  color: #53665F;
+  font-size: 14px;
+  line-height: 1.5;
+  vertical-align: middle;
+  border-bottom: 1px solid #F0F2EE;
+}
+
+.tt-data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tt-data-table tbody tr {
+  transition: background .16s ease;
+}
+
+.tt-data-table tbody tr:hover {
+  background: #F8FBF8;
+}
+
+.tt-faculty-code {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #E4ECE6;
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: #47786C;
+  background: #F5F9F5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-table-action {
+  min-height: 32px !important;
+  padding: 6px 9px !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.tt-table-action-danger {
+  color: #B64E4A !important;
+}
+
+.tt-table-action-danger:hover {
+  color: #A73532 !important;
+  background: #FFF1EF !important;
+}
+

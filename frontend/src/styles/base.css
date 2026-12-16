@@ -1,0 +1,161 @@
+
+
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #172b45;
+  background: #f5f2ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --itca-navy: #172b45;
+  --itca-teal: #438f83;
+  --itca-teal-dark: #34796f;
+  --itca-ivory: #f5f2ea;
+  --itca-amber: #d5a45b;
+  --itca-border: #e1e7e5;
+  --itca-muted: #718096;
+
+  --tt-navy: #142B40;
+  --tt-navy-soft: #1B374C;
+  --tt-teal: #4B9284;
+  --tt-teal-light: #A9D2BE;
+  --tt-ivory: #F6F4ED;
+  --tt-ink: #172B45;
+  --tt-muted: #77858A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--itca-ivory);
+  color: var(--itca-navy);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #c9e2dc;
+  color: var(--itca-navy);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Consistent page typography */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+input,
+select,
+textarea {
+  color: var(--itca-navy);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9aa6b2;
+}
+
+/* Smooth, subtle scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9aaca9 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #aabbb7;
+  border-radius: 20px;
+}
+
+/* Tables */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th {
+  background: #f4f7f6;
+  color: #40566b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+tbody tr {
+  transition: background 160ms ease;
+}
+
+tbody tr:hover {
+  background: #f5f9f7;
+}
+
+/* Focus visibility */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Selection and checkbox accent */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--itca-teal);
+}
+
+/* Page animation */
+@keyframes itca-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: itca-fade-up 260ms ease-out;
+}
+

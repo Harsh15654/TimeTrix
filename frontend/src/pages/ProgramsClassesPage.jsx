@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import AssignmentModal from '../components/AssignmentModal.jsx';
 import Button from '../components/Button.jsx';
@@ -20,9 +21,28 @@ import {
   updateClass,
 } from '../services/classService.js';
 import { listClassrooms } from '../services/classroomService.js';
-import { createProgram, deleteProgram, listDepartments, listPrograms, updateProgram } from '../services/programService.js';
+import {
+  createProgram,
+  deleteProgram,
+  listDepartments,
+  listPrograms,
+  updateProgram,
+} from '../services/programService.js';
 import { listSubjects } from '../services/subjectService.js';
 import { classLabel, toOptions } from '../utils/format.js';
+
+function SummaryItem({ icon, label, value, note }) {
+  return (
+    <div className="tt-program-summary-item">
+      <span className="tt-program-summary-icon" aria-hidden="true">{icon}</span>
+      <div className="min-w-0">
+        <p className="tt-program-summary-label">{label}</p>
+        <p className="tt-program-summary-value">{value}</p>
+        <p className="tt-program-summary-note">{note}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function ProgramsClassesPage() {
   const { notify } = useNotification();
@@ -38,6 +58,13 @@ export default function ProgramsClassesPage() {
   const [classEditor, setClassEditor] = useState(null);
   const [assignment, setAssignment] = useState(null);
 
+  const programRows = programs.data ?? [];
+  const classRows = classes.data ?? [];
+  const totalStudents = classRows.reduce(
+    (total, row) => total + (Number(row.studentStrength) || 0),
+    0
+  );
+
   const programFields = [
     {
       name: 'departmentId',
@@ -49,7 +76,15 @@ export default function ProgramsClassesPage() {
     },
     { name: 'code', label: 'Program code', required: true, placeholder: 'PD' },
     { name: 'name', label: 'Program name', required: true, full: true },
-    { name: 'durationSemesters', label: 'Duration (semesters)', type: 'number', min: 1, max: 12, required: true, default: 4 },
+    {
+      name: 'durationSemesters',
+      label: 'Duration (semesters)',
+      type: 'number',
+      min: 1,
+      max: 12,
+      required: true,
+      default: 4,
+    },
   ];
 
   const classFields = [
@@ -59,12 +94,32 @@ export default function ProgramsClassesPage() {
       type: 'select',
       valueType: 'number',
       required: true,
-      options: toOptions(programs.data ?? [], (p) => p.name),
+      options: toOptions(programRows, (p) => p.name),
     },
     { name: 'semester', label: 'Semester', type: 'number', min: 1, max: 12, required: true },
-    { name: 'section', label: 'Section (optional)', placeholder: 'A', hint: 'Leave empty when the class has no section.' },
-    { name: 'studentStrength', label: 'Student strength', type: 'number', min: 1, required: true, default: 60 },
-    { name: 'batchCount', label: 'Number of batches', type: 'number', min: 1, max: 6, required: true, default: 3 },
+    {
+      name: 'section',
+      label: 'Section (optional)',
+      placeholder: 'A',
+      hint: 'Leave empty when the class has no section.',
+    },
+    {
+      name: 'studentStrength',
+      label: 'Student strength',
+      type: 'number',
+      min: 1,
+      required: true,
+      default: 60,
+    },
+    {
+      name: 'batchCount',
+      label: 'Number of batches',
+      type: 'number',
+      min: 1,
+      max: 6,
+      required: true,
+      default: 3,
+    },
     {
       name: 'homeClassroomId',
       label: 'Home classroom',
@@ -76,7 +131,11 @@ export default function ProgramsClassesPage() {
 
   const openClassSubjects = async (row) => {
     try {
-      const [subjects, assigned] = await Promise.all([listSubjects(), getClassSubjects(row.id)]);
+      const [subjects, assigned] = await Promise.all([
+        listSubjects(),
+        getClassSubjects(row.id),
+      ]);
+
       setAssignment({
         row,
         options: subjects.map((s) => ({ id: s.id, label: s.code, sub: s.name })),
@@ -88,25 +147,51 @@ export default function ProgramsClassesPage() {
   };
 
   const programColumns = [
-    { key: 'code', header: 'Code' },
-    { key: 'name', header: 'Name' },
+    {
+      key: 'code',
+      header: 'Program code',
+      render: (row) => <span className="tt-program-code">{row.code || '—'}</span>,
+    },
+    {
+      key: 'name',
+      header: 'Program name',
+      render: (row) => (
+        <span className="tt-program-primary-text">{row.name || '—'}</span>
+      ),
+    },
     { key: 'departmentName', header: 'Department' },
-    { key: 'durationSemesters', header: 'Semesters' },
+    {
+      key: 'durationSemesters',
+      header: 'Duration',
+      render: (row) => (
+        <span className="tt-program-number">
+          {row.durationSemesters ?? '—'}
+          <span> semesters</span>
+        </span>
+      ),
+    },
     {
       key: 'actions',
-      header: 'Actions',
+      header: 'Manage',
       searchable: false,
-      render: (r) => (
-        <div className="flex gap-1">
-          <Button variant="ghost" onClick={() => setProgramEditor({ row: r })}>
+      render: (row) => (
+        <div className="tt-program-row-actions">
+          <Button
+            className="tt-program-action"
+            variant="ghost"
+            title={`Edit ${row.name}`}
+            onClick={() => setProgramEditor({ row })}
+          >
             Edit
           </Button>
           <Button
+            className="tt-program-action tt-program-action-danger"
             variant="dangerGhost"
+            title={`Delete ${row.name}`}
             onClick={() =>
               remove({
-                message: `Delete program ${r.name}? Programs with classes cannot be deleted.`,
-                action: () => deleteProgram(r.id),
+                message: `Delete program ${row.name}? Programs with classes cannot be deleted.`,
+                action: () => deleteProgram(row.id),
                 onDone: programs.refetch,
               })
             }
@@ -122,31 +207,63 @@ export default function ProgramsClassesPage() {
     {
       key: 'label',
       header: 'Class',
-      accessor: (r) => classLabel(r),
-      render: (r) => <span className="font-medium text-slate-800">{classLabel(r)}</span>,
+      accessor: (row) => classLabel(row),
+      render: (row) => (
+        <span className="tt-program-primary-text">{classLabel(row)}</span>
+      ),
     },
     { key: 'programName', header: 'Program' },
-    { key: 'studentStrength', header: 'Strength' },
-    { key: 'batchCount', header: 'Batches' },
-    { key: 'homeClassroomCode', header: 'Home room' },
+    {
+      key: 'studentStrength',
+      header: 'Students',
+      render: (row) => (
+        <span className="tt-program-number">
+          {row.studentStrength ?? '—'}
+          <span> students</span>
+        </span>
+      ),
+    },
+    {
+      key: 'batchCount',
+      header: 'Batches',
+      render: (row) => (
+        <span className="tt-program-number">
+          {row.batchCount ?? '—'}
+          <span> batches</span>
+        </span>
+      ),
+    },
+    { key: 'homeClassroomCode', header: 'Home classroom' },
     {
       key: 'actions',
-      header: 'Actions',
+      header: 'Manage',
       searchable: false,
-      render: (r) => (
-        <div className="flex flex-wrap gap-1">
-          <Button variant="ghost" onClick={() => setClassEditor({ row: r })}>
+      render: (row) => (
+        <div className="tt-program-row-actions">
+          <Button
+            className="tt-program-action"
+            variant="ghost"
+            title={`Edit ${classLabel(row)}`}
+            onClick={() => setClassEditor({ row })}
+          >
             Edit
           </Button>
-          <Button variant="ghost" onClick={() => openClassSubjects(r)}>
+          <Button
+            className="tt-program-action"
+            variant="ghost"
+            title={`Manage subjects for ${classLabel(row)}`}
+            onClick={() => openClassSubjects(row)}
+          >
             Subjects
           </Button>
           <Button
+            className="tt-program-action tt-program-action-danger"
             variant="dangerGhost"
+            title={`Delete ${classLabel(row)}`}
             onClick={() =>
               remove({
-                message: `Delete class ${classLabel(r)}?`,
-                action: () => deleteClass(r.id),
+                message: `Delete class ${classLabel(row)}?`,
+                action: () => deleteClass(row.id),
                 onDone: classes.refetch,
               })
             }
@@ -159,22 +276,63 @@ export default function ProgramsClassesPage() {
   ];
 
   if (programs.loading && !programs.data) return <Spinner />;
-  if (programs.error && !programs.data) return <ErrorState message={programs.error} onRetry={programs.refetch} />;
+  if (programs.error && !programs.data) {
+    return <ErrorState message={programs.error} onRetry={programs.refetch} />;
+  }
 
   return (
     <>
       <PageHeader
         title="Programs and Classes"
-        description="A class is identified by its program, semester and optional section."
+        description="Organise academic programs, manage class sections and maintain student capacity."
       />
 
+      <section className="tt-programs-summary" aria-label="Academic overview">
+        <SummaryItem
+          icon="▤"
+          label="Academic programs"
+          value={programRows.length}
+          note="Registered programs"
+        />
+        <span className="tt-program-summary-divider" />
+        <SummaryItem
+          icon="▦"
+          label="Classes"
+          value={classRows.length}
+          note={programFilter ? 'Filtered classes' : 'Across all programs'}
+        />
+        <span className="tt-program-summary-divider" />
+        <SummaryItem
+          icon="◎"
+          label="Student capacity"
+          value={totalStudents.toLocaleString('en-IN')}
+          note="Students across listed classes"
+        />
+        <div className="tt-program-summary-caption">
+          Academic records <span>·</span> Program structure
+        </div>
+      </section>
+
       <Card
+        className="tt-academic-card"
         title="Academic programs"
-        actions={<Button onClick={() => setProgramEditor({ row: null })}>Add program</Button>}
+        actions={
+          <Button onClick={() => setProgramEditor({ row: null })}>
+            <span aria-hidden="true" className="text-base leading-none">＋</span>
+            Add program
+          </Button>
+        }
       >
+        <div className="tt-academic-section-intro">
+          <p>Manage the degree programs offered by your institution.</p>
+          <span className="tt-academic-record-count">
+            {programRows.length} {programRows.length === 1 ? 'program' : 'programs'}
+          </span>
+        </div>
+
         <DataTable
           columns={programColumns}
-          rows={programs.data ?? []}
+          rows={programRows}
           showSearch={false}
           emptyTitle="No programs yet"
           emptyMessage="Add a program before creating classes."
@@ -182,29 +340,43 @@ export default function ProgramsClassesPage() {
       </Card>
 
       <Card
+        className="tt-academic-card"
         title="Classes"
         actions={
           <>
-            <select
-              className={`${inputClass} w-56`}
-              value={programFilter}
-              onChange={(event) => setProgramFilter(event.target.value)}
-            >
-              <option value="">All programs</option>
-              {(programs.data ?? []).map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-            <Button onClick={() => setClassEditor({ row: null })}>Add class</Button>
+            <label className="tt-program-filter">
+              <span className="sr-only">Filter classes by program</span>
+              <select
+                className={inputClass}
+                value={programFilter}
+                onChange={(event) => setProgramFilter(event.target.value)}
+              >
+                <option value="">All programs</option>
+                {programRows.map((program) => (
+                  <option key={program.id} value={program.id}>
+                    {program.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button onClick={() => setClassEditor({ row: null })}>
+              <span aria-hidden="true" className="text-base leading-none">＋</span>
+              Add class
+            </Button>
           </>
         }
       >
+        <div className="tt-academic-section-intro">
+          <p>Organise semesters, sections, student strength and classroom allocation.</p>
+          <span className="tt-academic-record-count">
+            {classRows.length} {classRows.length === 1 ? 'class' : 'classes'}
+          </span>
+        </div>
+
         <DataTable
           columns={classColumns}
-          rows={classes.data ?? []}
-          searchPlaceholder="Search classes..."
+          rows={classRows}
+          searchPlaceholder="Search by class, program or classroom"
           emptyTitle="No classes found"
           emptyMessage="Add a class or change the program filter."
         />
@@ -217,8 +389,11 @@ export default function ProgramsClassesPage() {
           initialValues={programEditor.row ?? {}}
           onClose={() => setProgramEditor(null)}
           onSubmit={async (values) => {
-            if (programEditor.row) await updateProgram(programEditor.row.id, values);
-            else await createProgram(values);
+            if (programEditor.row) {
+              await updateProgram(programEditor.row.id, values);
+            } else {
+              await createProgram(values);
+            }
             notify('Program saved.');
             programs.refetch();
           }}
@@ -232,8 +407,11 @@ export default function ProgramsClassesPage() {
           initialValues={classEditor.row ?? {}}
           onClose={() => setClassEditor(null)}
           onSubmit={async (values) => {
-            if (classEditor.row) await updateClass(classEditor.row.id, values);
-            else await createClass(values);
+            if (classEditor.row) {
+              await updateClass(classEditor.row.id, values);
+            } else {
+              await createClass(values);
+            }
             notify('Class saved.');
             classes.refetch();
           }}

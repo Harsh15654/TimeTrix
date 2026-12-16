@@ -1,0 +1,469 @@
+/* =========================================
+   FACULTY AVAILABILITY
+========================================= */
+
+.tt-availability-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid #e1e7e5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(23, 43, 69, 0.035);
+}
+
+.tt-availability-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 21px 20px;
+}
+
+.tt-availability-summary-item + .tt-availability-summary-item {
+  border-left: 1px solid #edf0ee;
+}
+
+.tt-availability-summary-icon {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+}
+
+.tt-availability-summary-icon span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tt-availability-accent-blue {
+  color: #527ba9;
+  background: #edf3fa;
+}
+
+.tt-availability-accent-green {
+  color: #528b68;
+  background: #edf5ef;
+}
+
+.tt-availability-accent-amber {
+  color: #b78643;
+  background: #faf3e8;
+}
+
+.tt-availability-accent-teal {
+  color: #438f83;
+  background: #eaf4f1;
+}
+
+.tt-availability-summary-label {
+  margin: 0 0 5px;
+  color: #718092;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tt-availability-summary-value {
+  margin: 0;
+  color: #172b45;
+  font-size: 29px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-availability-summary-note {
+  margin: 5px 0 0;
+  color: #8997a5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tt-availability-card {
+  margin-bottom: 24px;
+}
+
+.tt-availability-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.tt-availability-select {
+  width: min(100%, 390px);
+}
+
+.tt-availability-faculty-select {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.tt-availability-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.tt-availability-toolbar-actions button {
+  font-size: 14px;
+}
+
+.tt-availability-faculty-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+  padding: 14px 16px;
+  border: 1px solid #e5ece9;
+  border-radius: 12px;
+  background: #f8faf9;
+}
+
+.tt-availability-avatar {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e5f1ed;
+  color: #438f83;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tt-availability-faculty-name {
+  margin: 0;
+  color: #24384d;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.tt-availability-faculty-code {
+  margin: 3px 0 0;
+  color: #7d8b99;
+  font-size: 13px;
+}
+
+.tt-availability-info-label {
+  margin-left: auto;
+  color: #668477;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tt-availability-grid-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.tt-availability-grid-heading h3 {
+  margin: 0;
+  color: #24384d;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.tt-availability-grid-heading p {
+  margin: 5px 0 0;
+  color: #82909d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tt-availability-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.tt-availability-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #657587;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.tt-availability-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.tt-availability-legend-available {
+  background: #a9d8bb;
+}
+
+.tt-availability-legend-unavailable {
+  background: #efb2b2;
+}
+
+.tt-availability-legend-break {
+  background: #dce2e5;
+}
+
+.tt-availability-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e3eae7;
+  border-radius: 12px;
+}
+
+.tt-availability-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+}
+
+.tt-availability-table th {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e5ebe8;
+  background: #f7faf8;
+  color: #586b7d;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tt-availability-table th:first-child {
+  min-width: 145px;
+  padding-left: 17px;
+  text-align: left;
+}
+
+.tt-availability-table td {
+  padding: 10px 9px;
+  border-bottom: 1px solid #edf1ef;
+  text-align: center;
+}
+
+.tt-availability-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tt-availability-table tbody tr:hover {
+  background: #fcfdfc;
+}
+
+.tt-availability-period-cell {
+  min-width: 145px;
+  padding: 12px 16px !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.tt-availability-period-cell strong {
+  display: block;
+  color: #344b60;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.tt-availability-period-cell span {
+  display: block;
+  margin-top: 4px;
+  color: #8a98a4;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-availability-toggle {
+  display: inline-flex;
+  width: 100%;
+  min-width: 105px;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+
+.tt-availability-toggle:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tt-availability-toggle-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tt-availability-toggle.is-available {
+  border-color: #d6ebdd;
+  background: #edf7f0;
+  color: #397a50;
+}
+
+.tt-availability-toggle.is-available:hover:not(:disabled) {
+  border-color: #acd5b8;
+  background: #e0f1e5;
+}
+
+.tt-availability-toggle.is-unavailable {
+  border-color: #f0d7d7;
+  background: #fcf0f0;
+  color: #b34e4e;
+}
+
+.tt-availability-toggle.is-unavailable:hover:not(:disabled) {
+  border-color: #e7bcbc;
+  background: #f8e4e4;
+}
+
+.tt-availability-nonteaching {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border: 1px solid #e8ecee;
+  border-radius: 8px;
+  background: #f3f5f6;
+  color: #788691;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tt-availability-lunch {
+  border-color: #f0e5d3;
+  background: #fbf5eb;
+  color: #a47a3e;
+}
+
+.tt-availability-empty-cell {
+  color: #bdc7cc;
+  font-size: 15px;
+}
+
+.tt-availability-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 13px 15px;
+  border: 1px solid #e8eeeb;
+  border-radius: 9px;
+  background: #f8faf9;
+}
+
+.tt-availability-footer p {
+  margin: 0;
+  color: #647687;
+  font-size: 13px;
+}
+
+.tt-availability-footer strong {
+  color: #30485b;
+  font-weight: 700;
+}
+
+.tt-availability-footer span {
+  color: #8997a5;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .tt-availability-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tt-availability-summary-item:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid #edf0ee;
+  }
+
+  .tt-availability-summary-item:nth-child(4) {
+    border-top: 1px solid #edf0ee;
+  }
+
+  .tt-availability-grid-heading {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .tt-availability-summary-item {
+    gap: 9px;
+    padding: 15px 12px;
+  }
+
+  .tt-availability-summary-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .tt-availability-summary-label {
+    font-size: 13px;
+  }
+
+  .tt-availability-summary-value {
+    font-size: 25px;
+  }
+
+  .tt-availability-summary-note {
+    font-size: 12px;
+  }
+
+  .tt-availability-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tt-availability-select {
+    width: 100%;
+  }
+
+  .tt-availability-toolbar-actions {
+    width: 100%;
+  }
+
+  .tt-availability-toolbar-actions button {
+    flex: 1;
+  }
+
+  .tt-availability-faculty-info {
+    flex-wrap: wrap;
+  }
+
+  .tt-availability-info-label {
+    width: 100%;
+    margin-left: 54px;
+  }
+
+  .tt-availability-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import Button from '../components/Button.jsx';
 import Card from '../components/Card.jsx';
@@ -13,12 +14,48 @@ import { createSubject, deleteSubject, listSubjects, updateSubject } from '../se
 import { listDepartments } from '../services/programService.js';
 import { SUBJECT_TYPE_OPTIONS, formatEnum, toOptions } from '../utils/format.js';
 
+function SummaryItem({ label, value, note, accent = 'teal' }) {
+  return (
+    <div className="tt-subject-summary-item">
+      <div className={`tt-subject-summary-icon tt-subject-accent-${accent}`}>
+        <span />
+      </div>
+      <div className="min-w-0">
+        <p className="tt-subject-summary-label">{label}</p>
+        <p className="tt-subject-summary-value">{value}</p>
+        <p className="tt-subject-summary-note">{note}</p>
+      </div>
+    </div>
+  );
+}
+
+function WorkloadCell({ row }) {
+  const total =
+    (Number(row.lectureHours) || 0) +
+    (Number(row.tutorialHours) || 0) +
+    (Number(row.practicalHours) || 0);
+
+  return (
+    <div className="tt-subject-workload">
+      <strong>{total}</strong>
+      <span>periods / week</span>
+    </div>
+  );
+}
+
 export default function SubjectsPage() {
   const { notify } = useNotification();
   const remove = useDelete();
   const subjects = useFetch(listSubjects);
   const departments = useFetch(listDepartments);
   const [editor, setEditor] = useState(null);
+
+  const rows = subjects.data ?? [];
+
+  const theoryCount = rows.filter((s) => s.subjectType === 'THEORY').length;
+  const practicalCount = rows.filter((s) => s.subjectType === 'PRACTICAL').length;
+  const mixedCount = rows.filter((s) => s.subjectType === 'MIXED').length;
+  const schedulableCount = rows.filter((s) => s.schedulable).length;
 
   const fields = [
     { name: 'code', label: 'Subject code', required: true, placeholder: 'SUB113' },
@@ -96,8 +133,6 @@ export default function SubjectsPage() {
           };
         }
 
-        // MIXED: restore sensible L/T defaults if switching from PRACTICAL,
-        // and ensure the practical component starts with one valid 2-period block.
         return {
           lectureHours: currentLectureHours > 0 ? currentLectureHours : 3,
           tutorialHours: currentTutorialHours > 0 ? currentTutorialHours : 1,
@@ -114,29 +149,76 @@ export default function SubjectsPage() {
       disabledWhen: (values) =>
         values.subjectType === 'THEORY' || values.subjectType === 'PRACTICAL',
     },
-    { name: 'schedulable', label: 'Include in timetable generation', type: 'checkbox', default: true },
+    {
+      name: 'schedulable',
+      label: 'Include in timetable generation',
+      type: 'checkbox',
+      default: true,
+    },
   ];
 
   const columns = [
-    { key: 'code', header: 'Code' },
-    { key: 'name', header: 'Name' },
-    { key: 'lectureHours', header: 'L' },
-    { key: 'tutorialHours', header: 'T' },
-    { key: 'practicalHours', header: 'P' },
+    {
+      key: 'code',
+      header: 'Subject',
+      render: (r) => (
+        <div className="tt-subject-identity">
+          <span className="tt-subject-code">{r.code}</span>
+          <span className="tt-subject-name">{r.name}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'lectureHours',
+      header: 'L',
+      render: (r) => <span className="tt-subject-hour">{r.lectureHours}</span>,
+    },
+    {
+      key: 'tutorialHours',
+      header: 'T',
+      render: (r) => <span className="tt-subject-hour">{r.tutorialHours}</span>,
+    },
+    {
+      key: 'practicalHours',
+      header: 'P',
+      render: (r) => <span className="tt-subject-hour">{r.practicalHours}</span>,
+    },
     {
       key: 'weekly',
-      header: 'Weekly periods',
+      header: 'Weekly workload',
       accessor: (r) => r.lectureHours + r.tutorialHours + r.practicalHours,
       searchable: false,
+      render: (r) => <WorkloadCell row={r} />,
     },
-    { key: 'subjectType', header: 'Type', render: (r) => formatEnum(r.subjectType) },
-    { key: 'requiresLab', header: 'Lab', searchable: false, render: (r) => (r.requiresLab ? 'Yes' : 'No') },
     {
-      key: 'schedulable',
-      header: 'Scheduled',
+      key: 'subjectType',
+      header: 'Subject type',
+      render: (r) => (
+        <span className={`tt-subject-type tt-subject-type-${String(r.subjectType).toLowerCase()}`}>
+          {formatEnum(r.subjectType)}
+        </span>
+      ),
+    },
+    {
+      key: 'requiresLab',
+      header: 'Lab',
       searchable: false,
       render: (r) => (
-        <StatusBadge status={r.schedulable ? 'ACTIVE' : 'INACTIVE'} label={r.schedulable ? 'Yes' : 'No'} />
+        <span className={`tt-subject-lab ${r.requiresLab ? 'is-required' : ''}`}>
+          <span />
+          {r.requiresLab ? 'Required' : 'Not required'}
+        </span>
+      ),
+    },
+    {
+      key: 'schedulable',
+      header: 'Generation',
+      searchable: false,
+      render: (r) => (
+        <StatusBadge
+          status={r.schedulable ? 'ACTIVE' : 'INACTIVE'}
+          label={r.schedulable ? 'Included' : 'Excluded'}
+        />
       ),
     },
     {
@@ -144,7 +226,7 @@ export default function SubjectsPage() {
       header: 'Actions',
       searchable: false,
       render: (r) => (
-        <div className="flex gap-1">
+        <div className="tt-subject-actions">
           <Button variant="ghost" onClick={() => setEditor({ row: r })}>
             Edit
           </Button>
@@ -166,23 +248,76 @@ export default function SubjectsPage() {
   ];
 
   if (subjects.loading && !subjects.data) return <Spinner />;
-  if (subjects.error && !subjects.data) return <ErrorState message={subjects.error} onRetry={subjects.refetch} />;
+  if (subjects.error && !subjects.data) {
+    return <ErrorState message={subjects.error} onRetry={subjects.refetch} />;
+  }
 
   return (
     <>
       <PageHeader
         title="Subject Management"
-        description="Weekly workload is L + T + P periods. Practical hours are expanded into 2-period blocks."
-        actions={<Button onClick={() => setEditor({ row: null })}>Add subject</Button>}
+        description="Organise academic subjects, define weekly L–T–P workload and configure practical requirements for timetable generation."
+        actions={
+          <Button onClick={() => setEditor({ row: null })}>
+            + Add subject
+          </Button>
+        }
       />
 
-      <Card>
+      <section className="tt-subject-summary">
+        <SummaryItem
+          label="Total subjects"
+          value={rows.length}
+          note="Registered subjects"
+          accent="teal"
+        />
+        <SummaryItem
+          label="Theory"
+          value={theoryCount}
+          note="Lecture-based"
+          accent="blue"
+        />
+        <SummaryItem
+          label="Practical"
+          value={practicalCount + mixedCount}
+          note={`${practicalCount} practical · ${mixedCount} mixed`}
+          accent="amber"
+        />
+        <SummaryItem
+          label="In generation"
+          value={schedulableCount}
+          note="Available for scheduling"
+          accent="green"
+        />
+      </section>
+
+      <Card
+        className="tt-subject-card"
+        title="Academic subjects"
+        actions={
+          <span className="tt-subject-record-count">
+            {rows.length} {rows.length === 1 ? 'subject' : 'subjects'}
+          </span>
+        }
+      >
+        <div className="tt-subject-section-intro">
+          <div>
+            <h3>Subject directory</h3>
+            <p>Manage subject codes, workload distribution and scheduling eligibility.</p>
+          </div>
+          <div className="tt-subject-legend">
+            <span><i className="tt-legend-theory" /> Theory</span>
+            <span><i className="tt-legend-practical" /> Practical</span>
+            <span><i className="tt-legend-mixed" /> Mixed</span>
+          </div>
+        </div>
+
         <DataTable
           columns={columns}
-          rows={subjects.data ?? []}
-          searchPlaceholder="Search by code or name..."
+          rows={rows}
+          searchPlaceholder="Search by subject code or name..."
           emptyTitle="No subjects yet"
-          emptyMessage="Add a subject to begin."
+          emptyMessage="Add your first subject to start building the academic subject directory."
         />
       </Card>
 

@@ -23,19 +23,23 @@ import { listDepartments } from '../services/programService.js';
 import { listSubjects } from '../services/subjectService.js';
 import { toOptions } from '../utils/format.js';
 
+function FacultyCode({ children }) {
+  return <span className="tt-faculty-code">{children || '—'}</span>;
+}
+
 export default function FacultyPage() {
   const { notify } = useNotification();
   const remove = useDelete();
   const faculty = useFetch(listFaculty);
   const departments = useFetch(listDepartments);
 
-  const [editor, setEditor] = useState(null); // null = closed; { row: null (create) | facultyRow }
-  const [assignment, setAssignment] = useState(null); // { row, options, selectedIds }
+  const [editor, setEditor] = useState(null);
+  const [assignment, setAssignment] = useState(null);
 
   const fields = [
-    { name: 'employeeCode', label: 'Employee code', required: true, placeholder: 'FAC11' },
-    { name: 'fullName', label: 'Full name', required: true, full: true },
-    { name: 'email', label: 'Email', type: 'email' },
+    { name: 'employeeCode', label: 'Employee code', required: true, placeholder: 'FAC11', hint: 'Use a unique code to identify this faculty member.' },
+    { name: 'fullName', label: 'Full name', required: true, full: true, placeholder: 'Enter faculty member name' },
+    { name: 'email', label: 'Email address', type: 'email', placeholder: 'name@institution.edu' },
     { name: 'designation', label: 'Designation', placeholder: 'Assistant Professor' },
     {
       name: 'departmentId',
@@ -45,8 +49,8 @@ export default function FacultyPage() {
       required: true,
       options: toOptions(departments.data ?? [], (d) => d.name),
     },
-    { name: 'maxWeeklyPeriods', label: 'Max weekly periods', type: 'number', min: 1, max: 40, required: true, default: 18 },
-    { name: 'active', label: 'Active (available for scheduling)', type: 'checkbox', default: true, full: true },
+    { name: 'maxWeeklyPeriods', label: 'Maximum weekly periods', type: 'number', min: 1, max: 40, required: true, default: 18, hint: 'Maximum teaching periods assigned in one week.' },
+    { name: 'active', label: 'Available for scheduling', type: 'checkbox', default: true, full: true },
   ];
 
   const openSubjects = async (row) => {
@@ -63,34 +67,49 @@ export default function FacultyPage() {
   };
 
   const columns = [
-    { key: 'employeeCode', header: 'Code' },
-    { key: 'fullName', header: 'Name' },
+    {
+      key: 'employeeCode',
+      header: 'Faculty ID',
+      render: (r) => <FacultyCode>{r.employeeCode}</FacultyCode>,
+    },
+    {
+      key: 'fullName',
+      header: 'Faculty member',
+      render: (r) => (
+        <div className="min-w-[150px]">
+          <p className="font-semibold text-[#20384D]">{r.fullName || '—'}</p>
+          {r.email && <p className="mt-0.5 text-[13px] text-[#87948F]">{r.email}</p>}
+        </div>
+      ),
+    },
     { key: 'departmentName', header: 'Department' },
     { key: 'designation', header: 'Designation' },
-    { key: 'maxWeeklyPeriods', header: 'Max periods' },
+    {
+      key: 'maxWeeklyPeriods',
+      header: 'Weekly limit',
+      render: (r) => <span className="font-medium tabular-nums text-[#40566B]">{r.maxWeeklyPeriods ?? '—'} <span className="text-[11px] font-normal text-[#89958F]">periods</span></span>,
+    },
     {
       key: 'active',
-      header: 'Status',
+      header: 'Availability',
       searchable: false,
       render: (r) => <StatusBadge status={r.active ? 'ACTIVE' : 'INACTIVE'} label={r.active ? 'Active' : 'Inactive'} />,
     },
     {
       key: 'actions',
-      header: 'Actions',
+      header: 'Manage',
       searchable: false,
       render: (r) => (
-        <div className="flex flex-wrap gap-1">
-          <Button variant="ghost" onClick={() => setEditor({ row: r })}>
-            Edit
-          </Button>
-          <Button variant="ghost" onClick={() => openSubjects(r)}>
-            Subjects
-          </Button>
+        <div className="flex min-w-[190px] items-center gap-1.5">
+          <Button className="tt-table-action" variant="ghost" title={`Edit ${r.fullName}`} onClick={() => setEditor({ row: r })}>Edit</Button>
+          <Button className="tt-table-action" variant="ghost" title={`Manage eligible subjects for ${r.fullName}`} onClick={() => openSubjects(r)}>Subjects</Button>
           <Button
+            className="tt-table-action tt-table-action-danger"
             variant="dangerGhost"
+            title={`Delete ${r.fullName}`}
             onClick={() =>
               remove({
-                message: `Delete ${r.fullName}?\nFaculty referenced by generated timetables cannot be deleted.`,
+                message: `Delete ${r.fullName}?\\nFaculty referenced by generated timetables cannot be deleted.`,
                 action: () => deleteFaculty(r.id),
                 onDone: faculty.refetch,
               })
@@ -106,27 +125,51 @@ export default function FacultyPage() {
   if (faculty.loading && !faculty.data) return <Spinner />;
   if (faculty.error && !faculty.data) return <ErrorState message={faculty.error} onRetry={faculty.refetch} />;
 
+  const facultyRows = faculty.data ?? [];
+  const activeCount = facultyRows.filter((member) => member.active).length;
+
   return (
     <>
       <PageHeader
         title="Faculty Management"
-        description="Maintain faculty records, subject eligibility and workload limits."
-        actions={<Button onClick={() => setEditor({ row: null })}>Add faculty</Button>}
+        description="Maintain faculty profiles, teaching eligibility and weekly workload limits."
+        actions={<Button onClick={() => setEditor({ row: null })}><span aria-hidden="true" className="text-base leading-none">＋</span> Add faculty member</Button>}
       />
 
-      <Card>
+      <div className="tt-faculty-summary" aria-label="Faculty summary">
+        <div className="tt-faculty-summary-item">
+          <span className="tt-faculty-summary-icon" aria-hidden="true">◎</span>
+          <div><p className="tt-faculty-summary-label">Total faculty</p><p className="tt-faculty-summary-value">{facultyRows.length}</p></div>
+        </div>
+        <span className="tt-faculty-summary-divider" />
+        <div className="tt-faculty-summary-item">
+          <span className="tt-faculty-summary-icon tt-faculty-summary-icon-active" aria-hidden="true">✓</span>
+          <div><p className="tt-faculty-summary-label">Available for scheduling</p><p className="tt-faculty-summary-value">{activeCount}</p></div>
+        </div>
+        <div className="tt-faculty-summary-note">Faculty directory <span>·</span> Academic records</div>
+      </div>
+
+      <Card className="tt-faculty-card">
+        <div className="tt-faculty-card-heading">
+          <div>
+            <p className="tt-faculty-eyebrow">Directory</p>
+            <h2>Faculty records</h2>
+            <p>View and manage faculty details and subject eligibility.</p>
+          </div>
+          <span className="tt-faculty-count">{facultyRows.length} {facultyRows.length === 1 ? 'member' : 'members'}</span>
+        </div>
         <DataTable
           columns={columns}
-          rows={faculty.data ?? []}
-          searchPlaceholder="Search by code, name or department..."
-          emptyTitle="No faculty yet"
-          emptyMessage="Add a faculty member to begin."
+          rows={facultyRows}
+          searchPlaceholder="Search by faculty ID, name or department"
+          emptyTitle="No faculty records found"
+          emptyMessage="Add a faculty member to start building your academic directory."
         />
       </Card>
 
       {editor && (
         <FormModal
-          title={editor.row ? 'Edit faculty' : 'Add faculty'}
+          title={editor.row ? 'Edit faculty profile' : 'Add faculty member'}
           fields={fields}
           initialValues={editor.row ?? {}}
           onClose={() => setEditor(null)}
@@ -142,7 +185,7 @@ export default function FacultyPage() {
       {assignment && (
         <AssignmentModal
           title={`Eligible subjects: ${assignment.row.fullName}`}
-          description="Select every subject this faculty member is eligible to teach."
+          description="Select the subjects this faculty member is qualified to teach."
           options={assignment.options}
           initialSelectedIds={assignment.selectedIds}
           onClose={() => setAssignment(null)}

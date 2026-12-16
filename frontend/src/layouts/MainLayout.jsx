@@ -15,7 +15,7 @@ export default function MainLayout() {
 
   return (
     <div className="min-h-screen bg-[#F5F2EA]">
-      <div className="fixed inset-y-0 left-0 z-30 hidden w-64 md:block">
+      <div className="fixed inset-y-0 left-0 z-30 hidden w-[280px] md:block">
         <Sidebar />
       </div>
 
@@ -27,13 +27,13 @@ export default function MainLayout() {
             className="absolute inset-0 bg-[#101D2B]/60 backdrop-blur-sm"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-64 shadow-2xl">
+          <div className="absolute inset-y-0 left-0 w-[280px] shadow-2xl">
             <Sidebar onNavigate={() => setMenuOpen(false)} />
           </div>
         </div>
       )}
 
-      <div className="min-h-screen md:ml-64">
+      <div className="min-h-screen md:ml-[280px]">
         <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#E7E2D7] bg-[#F9F7F1]/95 px-5 backdrop-blur-md md:px-9">
           <div className="flex items-center gap-3">
             <button

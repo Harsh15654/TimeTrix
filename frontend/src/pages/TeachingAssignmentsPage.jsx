@@ -393,6 +393,30 @@ export default function TeachingAssignmentsPage() {
       setSaving(false);
     }
   };
+    const assignmentRows = assignments.data ?? [];
+
+  const assignmentStats = [
+    {
+      label: 'Total assignments',
+      value: assignmentRows.length,
+      note: 'All recorded allocations',
+    },
+    {
+      label: 'Lecture assignments',
+      value: assignmentRows.filter((r) => r.sessionType === 'LECTURE').length,
+      note: 'Theory teaching sessions',
+    },
+    {
+      label: 'Practical assignments',
+      value: assignmentRows.filter((r) => r.sessionType === 'PRACTICAL').length,
+      note: 'Lab and batch sessions',
+    },
+    {
+      label: 'Tutorial assignments',
+      value: assignmentRows.filter((r) => r.sessionType === 'TUTORIAL').length,
+      note: 'Tutorial teaching sessions',
+    },
+  ];
 
   const columns = [
     { key: 'classCode', header: 'Class' },
@@ -480,7 +504,15 @@ export default function TeachingAssignmentsPage() {
           </div>
         }
       />
-
+      <section className="tt-assignment-stats" aria-label="Assignment summary">
+        {assignmentStats.map((stat) => (
+          <article className="tt-assignment-stat" key={stat.label}>
+            <p className="tt-assignment-stat-label">{stat.label}</p>
+            <p className="tt-assignment-stat-value">{stat.value}</p>
+            <p className="tt-assignment-stat-note">{stat.note}</p>
+          </article>
+        ))}
+      </section>
       <Card
         title="Assignment records"
         actions={

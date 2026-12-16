@@ -162,7 +162,30 @@ export default function GenerateTimetablePage() {
       history.refetch();
     }
   };
+  const generationRows = history.data ?? [];
 
+  const generationStats = [
+    {
+      label: 'Total generations',
+      value: generationRows.length,
+      note: 'All generation attempts',
+    },
+    {
+      label: 'Successful',
+      value: generationRows.filter((r) => r.status === 'SUCCESS').length,
+      note: 'Successfully generated',
+    },
+    {
+      label: 'Active timetables',
+      value: generationRows.filter((r) => r.active).length,
+      note: 'Currently active',
+    },
+    {
+      label: 'Other results',
+      value: generationRows.filter((r) => r.status !== 'SUCCESS').length,
+      note: 'Non-successful attempts',
+    },
+  ];
   const historyColumns = [
     { key: 'id', header: 'ID' },
     { key: 'academicSession', header: 'Session' },
@@ -223,6 +246,15 @@ export default function GenerateTimetablePage() {
         title="Generate Timetable"
         description="Generate college-wide, program-wise or individual class timetables using the constraint solver."
       />
+            <section className="tt-generation-stats" aria-label="Generation summary">
+        {generationStats.map((stat) => (
+          <article className="tt-generation-stat" key={stat.label}>
+            <p className="tt-generation-stat-label">{stat.label}</p>
+            <p className="tt-generation-stat-value">{stat.value}</p>
+            <p className="tt-generation-stat-note">{stat.note}</p>
+          </article>
+        ))}
+      </section>
 
       <Card title="Generation Configuration">
         <div className="space-y-6">

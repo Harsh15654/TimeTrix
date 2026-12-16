@@ -1,0 +1,271 @@
+/* =========================================
+   CLASSROOMS & LABS - READABLE TYPOGRAPHY
+========================================= */
+
+/* Summary cards */
+.tt-room-summary-label {
+  font-size: 14px !important;
+}
+
+.tt-room-summary-value {
+  font-size: 29px !important;
+}
+
+.tt-room-summary-note {
+  font-size: 13px !important;
+}
+
+/* Section heading and description */
+.tt-room-section-intro h3 {
+  font-size: 17px !important;
+}
+
+.tt-room-section-intro p {
+  font-size: 14px !important;
+}
+
+.tt-room-record-count {
+  font-size: 13px !important;
+}
+
+/* Room details */
+.tt-room-code {
+  font-size: 13px !important;
+}
+
+.tt-room-name {
+  font-size: 15px !important;
+}
+
+.tt-room-type {
+  font-size: 13px !important;
+}
+
+.tt-room-capacity strong {
+  font-size: 16px !important;
+}
+
+.tt-room-capacity span {
+  font-size: 13px !important;
+}
+
+/* Availability and actions */
+.tt-room-availability {
+  font-size: 13px !important;
+}
+
+.tt-room-actions button {
+  font-size: 14px !important;
+}
+
+/* Filter */
+.tt-room-filter {
+  font-size: 14px !important;
+}
+
+/* Table readability */
+.tt-room-card table th {
+  font-size: 13px !important;
+}
+
+.tt-room-card table td {
+  font-size: 14px !important;
+}
+
+@media (max-width: 600px) {
+  .tt-room-summary-label {
+    font-size: 13px !important;
+  }
+
+  .tt-room-summary-value {
+    font-size: 25px !important;
+  }
+
+  .tt-room-summary-note {
+    font-size: 12px !important;
+  }
+
+  .tt-room-name {
+    font-size: 14px !important;
+  }
+}
+
+/* =========================================
+   SUBJECT MANAGEMENT - READABLE TYPOGRAPHY
+========================================= */
+
+/* Summary cards */
+.tt-subject-summary-label {
+  font-size: 14px !important;
+}
+
+.tt-subject-summary-value {
+  font-size: 29px !important;
+}
+
+.tt-subject-summary-note {
+  font-size: 13px !important;
+}
+
+/* Section heading and description */
+.tt-subject-section-intro h3 {
+  font-size: 17px !important;
+}
+
+.tt-subject-section-intro p {
+  font-size: 14px !important;
+}
+
+.tt-subject-record-count {
+  font-size: 13px !important;
+}
+
+/* Subject details */
+.tt-subject-code {
+  font-size: 13px !important;
+}
+
+.tt-subject-name {
+  font-size: 15px !important;
+}
+
+.tt-subject-hour {
+  font-size: 14px !important;
+}
+
+.tt-subject-workload strong {
+  font-size: 16px !important;
+}
+
+.tt-subject-workload span {
+  font-size: 12px !important;
+}
+
+/* Subject type and lab status */
+.tt-subject-type {
+  font-size: 13px !important;
+}
+
+.tt-subject-lab {
+  font-size: 13px !important;
+}
+
+/* Actions */
+.tt-subject-actions button {
+  font-size: 14px !important;
+}
+
+/* Table headings and content */
+.tt-subject-card table th {
+  font-size: 13px !important;
+}
+
+.tt-subject-card table td {
+  font-size: 14px !important;
+}
+
+@media (max-width: 600px) {
+  .tt-subject-summary-label {
+    font-size: 13px !important;
+  }
+
+  .tt-subject-summary-value {
+    font-size: 25px !important;
+  }
+
+  .tt-subject-summary-note {
+    font-size: 12px !important;
+  }
+
+  .tt-subject-name {
+    font-size: 14px !important;
+  }
+}
+
+/* =========================================
+   PROGRAMS & CLASSES - READABLE TYPOGRAPHY
+========================================= */
+
+/* Summary cards */
+.tt-program-summary-label {
+  font-size: 14px !important;
+}
+
+.tt-program-summary-value {
+  font-size: 29px !important;
+}
+
+.tt-program-summary-note {
+  font-size: 13px !important;
+}
+
+.tt-program-summary-caption {
+  font-size: 13px !important;
+}
+
+/* Section headings */
+.tt-academic-section-intro h3 {
+  font-size: 17px !important;
+}
+
+.tt-academic-section-intro p {
+  font-size: 14px !important;
+}
+
+.tt-academic-record-count {
+  font-size: 13px !important;
+}
+
+/* Program and class information */
+.tt-program-code {
+  font-size: 13px !important;
+}
+
+.tt-program-primary-text {
+  font-size: 15px !important;
+}
+
+.tt-program-number {
+  font-size: 15px !important;
+}
+
+/* Filters and actions */
+.tt-program-filter {
+  font-size: 14px !important;
+}
+
+.tt-program-row-actions button {
+  font-size: 14px !important;
+}
+
+.tt-program-action {
+  font-size: 14px !important;
+}
+
+/* Table headings and content */
+.tt-academic-card table th {
+  font-size: 13px !important;
+}
+
+.tt-academic-card table td {
+  font-size: 14px !important;
+}
+
+@media (max-width: 600px) {
+  .tt-program-summary-label {
+    font-size: 13px !important;
+  }
+
+  .tt-program-summary-value {
+    font-size: 25px !important;
+  }
+
+  .tt-program-summary-note {
+    font-size: 12px !important;
+  }
+
+  .tt-program-primary-text {
+    font-size: 14px !important;
+  }
+}
+

@@ -14,7 +14,6 @@ export default function DataTable({
   emptyMessage,
 }) {
   const [query, setQuery] = useState('');
-
   const q = query.trim().toLowerCase();
 
   const filtered = q
@@ -22,75 +21,48 @@ export default function DataTable({
         columns.some(
           (column) =>
             column.searchable !== false &&
-            String(valueOf(row, column) ?? '')
-              .toLowerCase()
-              .includes(q)
+            String(valueOf(row, column) ?? '').toLowerCase().includes(q)
         )
       )
     : rows;
 
   return (
-    <div className="space-y-4">
+    <div className="tt-data-table space-y-4">
       {showSearch && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <input
-            className={`${inputClass} max-w-sm`}
-            placeholder={searchPlaceholder}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-
-          <span className="text-xs font-medium text-[#8997a5]">
-            {filtered.length} record{filtered.length === 1 ? '' : 's'}
-          </span>
+        <div className="tt-table-toolbar">
+          <label className="tt-table-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input
+              className={inputClass}
+              aria-label="Search records"
+              placeholder={searchPlaceholder}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {query && <button type="button" className="tt-search-clear" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
+          </label>
+          <span className="tt-table-result-count"><strong>{filtered.length}</strong> of {rows.length} records</span>
         </div>
       )}
 
       {filtered.length === 0 ? (
-        <EmptyState
-          title={emptyTitle}
-          message={emptyMessage}
-        />
+        <EmptyState title={emptyTitle} message={emptyMessage} />
       ) : (
-        <div className="
-          overflow-x-auto rounded-xl border border-[#e1e7e5]
-          bg-white
-        ">
+        <div className="tt-table-scroll">
           <table className="min-w-full divide-y divide-[#edf0ee] text-sm">
             <thead>
               <tr>
                 {columns.map((column) => (
-                  <th
-                    key={column.key}
-                    className="
-                      whitespace-nowrap px-4 py-3.5
-                      text-left text-xs font-bold uppercase
-                      tracking-wide text-[#52677b]
-                    "
-                  >
-                    {column.header}
-                  </th>
+                  <th key={column.key} scope="col">{column.header}</th>
                 ))}
               </tr>
             </thead>
-
-            <tbody className="divide-y divide-[#edf0ee]">
+            <tbody>
               {filtered.map((row, index) => (
-                <tr
-                  key={row.id ?? index}
-                  className="transition-colors hover:bg-[#f5f9f7]"
-                >
+                <tr key={row.id ?? index}>
                   {columns.map((column) => (
-                    <td
-                      key={column.key}
-                      className="
-                        whitespace-nowrap px-4 py-4
-                        align-middle text-[#40566b]
-                      "
-                    >
-                      {column.render
-                        ? column.render(row)
-                        : valueOf(row, column) ?? '-'}
+                    <td key={column.key}>
+                      {column.render ? column.render(row) : valueOf(row, column) ?? '—'}
                     </td>
                   ))}
                 </tr>
